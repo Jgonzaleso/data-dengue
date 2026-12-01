@@ -1,0 +1,10 @@
+# Temporales
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
+__pycache__/
+
+# NOTA: datos/raw SÍ se versiona a propósito (reproducibilidad del portafolio).
+# Si algún CSV pesa demasiado para GitHub (>100 MB), ponerlo aquí a mano.
