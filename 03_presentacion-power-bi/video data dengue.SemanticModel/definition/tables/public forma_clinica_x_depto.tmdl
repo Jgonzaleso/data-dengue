@@ -1,0 +1,126 @@
+table 'public forma_clinica_x_depto'
+	lineageTag: fc5bde9d-0ef9-41cc-9c53-442049911290
+
+	column departamento
+		dataType: string
+		lineageTag: d24fffdb-4b54-47a6-a505-bfae3c1078b6
+		summarizeBy: none
+		sourceColumn: departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos
+		dataType: int64
+		formatString: 0
+		lineageTag: 15e5c8e2-b416-465d-93c2-d2eff4f3318a
+		summarizeBy: sum
+		sourceColumn: casos
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_CONFIRMADO
+		dataType: int64
+		formatString: 0
+		lineageTag: d4176173-98d3-496a-9cb2-4f0191e2790a
+		summarizeBy: sum
+		sourceColumn: casos_CONFIRMADO
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_CONFIRMADO
+		dataType: double
+		lineageTag: 6d13e25e-931f-4ce1-b881-eb29c7b6d25e
+		summarizeBy: sum
+		sourceColumn: porcentaje_CONFIRMADO
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casos_PROBABLE
+		dataType: int64
+		formatString: 0
+		lineageTag: 83d74beb-c332-4cde-9381-8978ccb61e05
+		summarizeBy: sum
+		sourceColumn: casos_PROBABLE
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_PROBABLE
+		dataType: double
+		lineageTag: 40d4e084-d0c4-48dd-8243-4651cb56460f
+		summarizeBy: sum
+		sourceColumn: porcentaje_PROBABLE
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casos_grave
+		dataType: int64
+		formatString: 0
+		lineageTag: 673ce999-d05a-4917-a2f7-a09fba3f52b6
+		summarizeBy: sum
+		sourceColumn: casos_grave
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_grave
+		dataType: double
+		lineageTag: e7fc98c2-85d2-417b-a634-5e64ca653871
+		summarizeBy: sum
+		sourceColumn: pct_grave
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casos_alarma
+		dataType: int64
+		formatString: 0
+		lineageTag: f0753bdd-2674-443a-b79c-a7fc79da9f7e
+		summarizeBy: sum
+		sourceColumn: casos_alarma
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_alarma
+		dataType: double
+		lineageTag: 863498d6-917d-4efe-a833-3b04de5451f4
+		summarizeBy: sum
+		sourceColumn: pct_alarma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casos_sin_alarma
+		dataType: int64
+		formatString: 0
+		lineageTag: 21c55ebe-e58d-489c-b9c2-b48b70fec7f4
+		summarizeBy: sum
+		sourceColumn: casos_sin_alarma
+
+		annotation SummarizationSetBy = Automatic
+
+	column pct_sin_alarma
+		dataType: double
+		lineageTag: 85036b39-ecb3-4fa9-9a8a-9d1b5044cfd5
+		summarizeBy: sum
+		sourceColumn: pct_sin_alarma
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public forma_clinica_x_depto' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_forma_clinica_x_depto = Origen{[Schema="public",Item="forma_clinica_x_depto"]}[Data]
+				in
+				    public_forma_clinica_x_depto
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,23 @@
+/// Dimensión de departamentos: filtra todas las tablas por departamento.
+table Departamento
+	lineageTag: 01575227-7aeb-4bcd-b9f6-46a2be6b8b27
+
+	column Departamento
+		lineageTag: 889fec35-ac27-4d04-9a04-31697f59538c
+		isNameInferred
+		sourceColumn: [Departamento]
+
+	column 'Ubicación mapa'
+		lineageTag: e89b5ea5-abbb-4c83-b86d-e8bf0ac9c1d5
+		isNameInferred
+		sourceColumn: [Ubicación mapa]
+
+	column Prioridad
+		lineageTag: 24c3e9f0-88e6-495e-b327-14439f33d285
+		isNameInferred
+		sourceColumn: [Prioridad]
+
+	partition Departamento = calculated
+		mode: import
+		source = SELECTCOLUMNS(DISTINCT('public defunciones_x_depto'[geo]), "Departamento", [geo], "Ubicación mapa", [geo] & ", Peru", "Prioridad", IF([geo] IN {"LAMBAYEQUE","PIURA","LA LIBERTAD"}, "Prioridad alta", "Resto"))
+

@@ -1,0 +1,165 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.1847511806298,
+            "y": -5.065109177344155
+          },
+          "nodeIndex": "public casos_x_año_depto",
+          "nodeLineageTag": "f14100ff-955d-46d9-8e02-6d6bfb6e9ba9",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 127.10390745659674,
+            "y": 535.20505218409994
+          },
+          "nodeIndex": "public curso_vida_sexo",
+          "nodeLineageTag": "c0519e23-7cf8-4a33-995d-010508b1fbb2",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 410.64735370107405,
+            "y": 426.12994172754628
+          },
+          "nodeIndex": "public defunciones_x_depto",
+          "nodeLineageTag": "ed1da4b2-1863-4213-b464-256878c41b14",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 658.9330679867885,
+            "y": 413.27279887040339
+          },
+          "nodeIndex": "public forma_clinica_nacional",
+          "nodeLineageTag": "b964c9e8-8d92-4e0b-a00c-7992aecfb123",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 618.36163941535983,
+            "y": -17.740116544907437
+          },
+          "nodeIndex": "public forma_clinica_x_depto",
+          "nodeLineageTag": "fc5bde9d-0ef9-41cc-9c53-442049911290",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 435.79021084393116,
+            "y": 707.84422744183212
+          },
+          "nodeIndex": "public indicadores_nacionales",
+          "nodeLineageTag": "18d88b63-aa17-4084-8481-2d8cc2cc7f66",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": -49.999999999999972
+          },
+          "nodeIndex": "public muestra_trujillo",
+          "nodeLineageTag": "c20337e6-3d4b-42ca-95e4-7468ed7cb30d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 892.9330679867885,
+            "y": 402.92211372091606
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "794f22d7-f81d-4212-ad79-f313b43ed1ed",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1176.9330679867885,
+            "y": 426.92211372091606
+          },
+          "nodeIndex": "Casos por año",
+          "nodeLineageTag": "2070be9e-d68e-4f6c-831d-3b5300d81a31",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1460.9330679867885,
+            "y": 426.92211372091606
+          },
+          "nodeIndex": "Departamento",
+          "nodeLineageTag": "01575227-7aeb-4bcd-b9f6-46a2be6b8b27",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1744.9330679867885,
+            "y": 438.92211372091606
+          },
+          "nodeIndex": "Señales de alarma",
+          "nodeLineageTag": "ec814d90-3d80-49ee-8913-fc2b22681a4a",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 70,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

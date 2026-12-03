@@ -1,0 +1,26 @@
+/// Lista estática para la página 7.
+table 'Señales de alarma'
+	lineageTag: ec814d90-3d80-49ee-8913-fc2b22681a4a
+
+	column Orden
+		lineageTag: 3c9a0c12-1667-486f-afa2-a1a7953e8faf
+		isNameInferred
+		sourceColumn: [Orden]
+
+	column 'Señal de alarma'
+		lineageTag: 4b5ec86e-2aac-429a-94b1-061a44c37ef2
+		isNameInferred
+		sourceColumn: [Señal de alarma]
+		sortByColumn: Orden
+
+	partition 'Señales de alarma' = calculated
+		mode: import
+		source =
+				DATATABLE("Orden", INTEGER, "Señal de alarma", STRING, {
+				 {1, "Dolor abdominal intenso"},
+				 {2, "Vómitos que no paran"},
+				 {3, "Sangrado por nariz o encías"},
+				 {4, "Cansancio extremo"},
+				 {5, "Frialdad en manos y pies"}
+				})
+

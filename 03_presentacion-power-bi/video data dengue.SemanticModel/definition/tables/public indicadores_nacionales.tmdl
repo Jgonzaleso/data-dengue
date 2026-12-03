@@ -1,0 +1,82 @@
+table 'public indicadores_nacionales'
+	lineageTag: 18d88b63-aa17-4084-8481-2d8cc2cc7f66
+
+	column indicador
+		dataType: string
+		lineageTag: 31202a6e-8cfa-49c6-9218-7b34d1c0939a
+		summarizeBy: none
+		sourceColumn: indicador
+
+		annotation SummarizationSetBy = Automatic
+
+	column 2021
+		dataType: double
+		lineageTag: 58197db1-3e05-42fa-bbc4-7b8b4fca3690
+		summarizeBy: sum
+		sourceColumn: 2021
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2022
+		dataType: double
+		lineageTag: 661dc900-b0bd-409e-8047-a46840d8660d
+		summarizeBy: sum
+		sourceColumn: 2022
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2023
+		dataType: double
+		lineageTag: dd9a8ee0-f6fb-4f00-b81b-08d29316891c
+		summarizeBy: sum
+		sourceColumn: 2023
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2024
+		dataType: double
+		lineageTag: d0d0555c-6f20-410e-b044-cc89e972d1d4
+		summarizeBy: sum
+		sourceColumn: 2024
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2025
+		dataType: double
+		lineageTag: 78cef91d-d06e-46bd-af0e-55d19bddeb58
+		summarizeBy: sum
+		sourceColumn: 2025
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 2026
+		dataType: double
+		lineageTag: a7f37026-32eb-422b-b692-7a804818ae33
+		summarizeBy: sum
+		sourceColumn: 2026
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public indicadores_nacionales' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_indicadores_nacionales = Origen{[Schema="public",Item="indicadores_nacionales"]}[Data]
+				in
+				    public_indicadores_nacionales
+
+	annotation PBI_ResultType = Table
+

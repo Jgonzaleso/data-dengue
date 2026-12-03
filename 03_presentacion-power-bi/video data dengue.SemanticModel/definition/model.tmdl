@@ -1,0 +1,29 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-PE
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["public casos_x_año_depto","public curso_vida_sexo","public defunciones_x_depto","public forma_clinica_nacional","public forma_clinica_x_depto","public indicadores_nacionales","public muestra_trujillo"]
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+ref table 'public casos_x_año_depto'
+ref table 'public curso_vida_sexo'
+ref table 'public defunciones_x_depto'
+ref table 'public forma_clinica_nacional'
+ref table 'public forma_clinica_x_depto'
+ref table 'public indicadores_nacionales'
+ref table 'public muestra_trujillo'
+ref table Departamento
+ref table 'Casos por año'
+ref table 'Señales de alarma'
+ref table _Medidas
+
+ref cultureInfo es-ES
+

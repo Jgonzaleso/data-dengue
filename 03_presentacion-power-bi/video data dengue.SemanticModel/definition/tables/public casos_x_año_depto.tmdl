@@ -1,0 +1,76 @@
+table 'public casos_x_año_depto'
+	lineageTag: f14100ff-955d-46d9-8e02-6d6bfb6e9ba9
+
+	column departamento
+		dataType: string
+		lineageTag: bec5815e-9336-4d14-af2d-be1874d2c26d
+		summarizeBy: none
+		sourceColumn: departamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2021
+		dataType: int64
+		formatString: 0
+		lineageTag: ceeaec61-6fab-475c-9e7e-d1cbbe00466c
+		summarizeBy: none
+		sourceColumn: casos_2021
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2022
+		dataType: int64
+		formatString: 0
+		lineageTag: 3734a4b9-45b7-4a97-a233-29c816c3b733
+		summarizeBy: none
+		sourceColumn: casos_2022
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2023
+		dataType: int64
+		formatString: 0
+		lineageTag: 69570a7b-e4c4-4692-82f1-961c1636f23a
+		summarizeBy: none
+		sourceColumn: casos_2023
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2024
+		dataType: int64
+		formatString: 0
+		lineageTag: d1d7b074-50e6-49a6-be17-23e1d6819de0
+		summarizeBy: none
+		sourceColumn: casos_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2025
+		dataType: int64
+		formatString: 0
+		lineageTag: e7472c86-3ca0-4409-8108-244180a08377
+		summarizeBy: none
+		sourceColumn: casos_2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2026
+		dataType: int64
+		formatString: 0
+		lineageTag: 32d00ac0-9dec-446c-9b53-cf990cd06e59
+		summarizeBy: none
+		sourceColumn: casos_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'public casos_x_año_depto' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_casos_x_año_depto = Origen{[Schema="public",Item="casos_x_año_depto"]}[Data]
+				in
+				    public_casos_x_año_depto
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,135 @@
+table 'public muestra_trujillo'
+	lineageTag: c20337e6-3d4b-42ca-95e4-7468ed7cb30d
+
+	column departamento
+		dataType: string
+		lineageTag: 26cd366e-2ba5-4d03-8d26-6e2af31ebd1b
+		summarizeBy: none
+		sourceColumn: departamento
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column provincia
+		dataType: string
+		lineageTag: a9cbd5dc-fa5f-4800-9211-9af417843a65
+		summarizeBy: none
+		sourceColumn: provincia
+
+		annotation SummarizationSetBy = Automatic
+
+	column distrito
+		dataType: string
+		lineageTag: 3b99eade-5a5e-4473-ae46-d72e69776bf9
+		summarizeBy: none
+		sourceColumn: distrito
+
+		annotation SummarizationSetBy = Automatic
+
+	column enfermedad
+		dataType: string
+		lineageTag: 87974eff-f1e7-4286-8a8a-3a18d9d1f459
+		summarizeBy: none
+		sourceColumn: enfermedad
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: da149f12-7a11-4e36-bd58-92e44fbbceb5
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column semana
+		dataType: int64
+		formatString: 0
+		lineageTag: d68ba4ed-8816-46d9-bd8b-3a96a0b39366
+		summarizeBy: sum
+		sourceColumn: semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column diagnostic
+		dataType: string
+		lineageTag: 67f91524-c4b8-49aa-a6f1-3adf63e5f5b1
+		summarizeBy: none
+		sourceColumn: diagnostic
+
+		annotation SummarizationSetBy = Automatic
+
+	column diresa
+		dataType: int64
+		formatString: 0
+		lineageTag: ba81b329-6555-4c1b-95ac-04fd9c5bc537
+		summarizeBy: sum
+		sourceColumn: diresa
+
+		annotation SummarizationSetBy = Automatic
+
+	column ubigeo
+		dataType: int64
+		formatString: 0
+		lineageTag: 147cde7c-49d6-44a3-b00c-1fe4bc954ef9
+		summarizeBy: sum
+		sourceColumn: ubigeo
+
+		annotation SummarizationSetBy = Automatic
+
+	column edad
+		dataType: int64
+		formatString: 0
+		lineageTag: adcd963c-8fcb-429d-8722-2d23c9a3f34c
+		summarizeBy: sum
+		sourceColumn: edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_edad
+		dataType: string
+		lineageTag: e5170b9f-cc4a-4cfa-9c33-7e3e32119558
+		summarizeBy: none
+		sourceColumn: tipo_edad
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: 1cdf2028-e056-464d-a0d1-0fa0142c0106
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	/// Traducción de los códigos CIE-10 A97.x.
+	column 'Forma clínica' = SWITCH([diagnostic], "A97.0", "Sin signos de alarma", "A97.1", "Con signos de alarma", "A97.2", "Grave", "Otro")
+		dataType: string
+		lineageTag: 9fdea679-03ca-4168-a88b-bf1435a7ea47
+
+	column 'Sexo (texto)' = SWITCH([sexo], "F", "Mujeres", "M", "Hombres", [sexo])
+		dataType: string
+		lineageTag: b4586315-281a-40ba-9013-a836ec724da3
+
+	/// Meses (M) y días (D) cuentan como 0 años.
+	column 'Edad en años' = IF([tipo_edad] = "A", [edad], 0)
+		dataType: int64
+		lineageTag: 91ee4c3b-42e6-47b9-9d9b-3438d64ca80f
+
+	column 'Grupo de edad' = VAR e = IF([tipo_edad] = "A", [edad], 0) RETURN SWITCH(TRUE(), e <= 11, "Niño (0-11)", e <= 17, "Adolescente (12-17)", e <= 29, "Joven (18-29)", e <= 59, "Adulto (30-59)", "Adulto mayor (60+)")
+		dataType: string
+		lineageTag: 59c33d18-3755-4b79-8d27-6c72f78688b9
+
+	partition 'public muestra_trujillo' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_muestra_trujillo = Origen{[Schema="public",Item="muestra_trujillo"]}[Data]
+				in
+				    public_muestra_trujillo
+
+	annotation PBI_ResultType = Table
+

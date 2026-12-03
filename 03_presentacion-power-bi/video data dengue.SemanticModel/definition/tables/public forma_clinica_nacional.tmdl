@@ -1,0 +1,65 @@
+table 'public forma_clinica_nacional'
+	lineageTag: b964c9e8-8d92-4e0b-a00c-7992aecfb123
+
+	column forma_clinica
+		dataType: string
+		lineageTag: 0c71b970-e389-4efd-9dbb-949a12409f7e
+		summarizeBy: none
+		sourceColumn: forma_clinica
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos_2025
+		dataType: int64
+		formatString: 0
+		lineageTag: e5b17ee6-7fd0-4f87-ab29-7a0e9dee4b9e
+		summarizeBy: sum
+		sourceColumn: casos_2025
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_2025
+		dataType: double
+		lineageTag: 7a55da5c-77dc-4ee0-8822-6416e0af9350
+		summarizeBy: sum
+		sourceColumn: porcentaje_2025
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column casos_2026
+		dataType: int64
+		formatString: 0
+		lineageTag: 726a8ae0-8afc-42d0-b0b2-d75eccd45749
+		summarizeBy: sum
+		sourceColumn: casos_2026
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje_2026
+		dataType: double
+		lineageTag: bc4ab009-e379-4c62-ab9f-6afd4da836f4
+		summarizeBy: sum
+		sourceColumn: porcentaje_2026
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// Solo las 3 formas clínicas (excluye CONFIRMADO/PROBABLE). Filtrar 'no está en blanco' en la página 2.
+	column 'Nivel de gravedad' = SWITCH([forma_clinica], "DENGUE SIN SIGNOS DE ALARMA", "1. Sin signos de alarma", "DENGUE CON SIGNOS DE ALARMA", "2. Con signos de alarma", "DENGUE GRAVE", "3. Grave", BLANK())
+		dataType: string
+		lineageTag: 1bbb6157-1a32-40d1-b6ff-ba725aad9881
+
+	partition 'public forma_clinica_nacional' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_forma_clinica_nacional = Origen{[Schema="public",Item="forma_clinica_nacional"]}[Data]
+				in
+				    public_forma_clinica_nacional
+
+	annotation PBI_ResultType = Table
+

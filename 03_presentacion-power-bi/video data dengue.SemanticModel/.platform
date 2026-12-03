@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "video data dengue"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5e2bf5c6-59cd-43f4-a595-1b68b9d21a1b"
+  }
+}

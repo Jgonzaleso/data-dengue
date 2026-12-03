@@ -1,0 +1,59 @@
+table 'public defunciones_x_depto'
+	lineageTag: ed1da4b2-1863-4213-b464-256878c41b14
+
+	column geo
+		dataType: string
+		lineageTag: 4a7f3bb9-1315-4499-b3d0-695b69b04b59
+		summarizeBy: none
+		sourceColumn: geo
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos
+		dataType: int64
+		formatString: 0
+		lineageTag: 475a5b5a-cd41-41ea-8898-1869b1a874d3
+		summarizeBy: sum
+		sourceColumn: casos
+
+		annotation SummarizationSetBy = Automatic
+
+	column poblacion
+		dataType: int64
+		formatString: 0
+		lineageTag: 21fd5c21-9c3b-4321-a859-973820210e11
+		summarizeBy: sum
+		sourceColumn: poblacion
+
+		annotation SummarizationSetBy = Automatic
+
+	column defunciones_dengue
+		dataType: int64
+		formatString: 0
+		lineageTag: ac6d48ac-78ce-4f7f-b7f5-39c908e7552b
+		summarizeBy: sum
+		sourceColumn: defunciones_dengue
+
+		annotation SummarizationSetBy = Automatic
+
+	column letalidad
+		dataType: double
+		lineageTag: bff4d0d8-98ad-4758-8836-de9ebed87056
+		summarizeBy: sum
+		sourceColumn: letalidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'public defunciones_x_depto' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_defunciones_x_depto = Origen{[Schema="public",Item="defunciones_x_depto"]}[Data]
+				in
+				    public_defunciones_x_depto
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "bf4cb0662b0454cb5368",
+  "position": {
+    "x": 60,
+    "y": 180,
+    "z": 2,
+    "width": 1100,
+    "height": 520,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public curso_vida_sexo"
+                    }
+                  },
+                  "Property": "Tipo de grupo"
+                }
+              },
+              "queryRef": "public curso_vida_sexo.Tipo de grupo",
+              "nativeQueryRef": "Tipo de grupo"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "public curso_vida_sexo"
+                    }
+                  },
+                  "Property": "grupo"
+                }
+              },
+              "queryRef": "public curso_vida_sexo.grupo",
+              "nativeQueryRef": "grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% de casos del grupo"
+                }
+              },
+              "queryRef": "_Medidas.% de casos del grupo",
+              "nativeQueryRef": "% de casos del grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "% de muertes del grupo"
+                }
+              },
+              "queryRef": "_Medidas.% de muertes del grupo",
+              "nativeQueryRef": "% de muertes del grupo"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Letalidad grupo %"
+                }
+              },
+              "queryRef": "_Medidas.Letalidad grupo %",
+              "nativeQueryRef": "Letalidad grupo %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'% de casos vs % de muertes por grupo'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

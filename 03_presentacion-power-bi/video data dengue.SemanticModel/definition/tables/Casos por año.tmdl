@@ -1,0 +1,31 @@
+/// casos_x_año_depto despivotada: una fila por departamento y año (para la página 8).
+table 'Casos por año'
+	lineageTag: 2070be9e-d68e-4f6c-831d-3b5300d81a31
+
+	column Departamento
+		lineageTag: 3776737e-6b9e-47bb-a47e-752d0b935fad
+		isNameInferred
+		sourceColumn: [Departamento]
+
+	column Año
+		lineageTag: 8238cd81-e6d4-43ee-93b2-f306c03573b9
+		isNameInferred
+		sourceColumn: [Año]
+
+	column Casos
+		lineageTag: 62b1e496-7c5a-4c54-bfb5-1e1abf5c78ee
+		isNameInferred
+		sourceColumn: [Casos]
+
+	partition 'Casos por año' = calculated
+		mode: import
+		source =
+				UNION(
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2021, "Casos", [casos_2021]),
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2022, "Casos", [casos_2022]),
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2023, "Casos", [casos_2023]),
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2024, "Casos", [casos_2024]),
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2025, "Casos", [casos_2025]),
+				 SELECTCOLUMNS('public casos_x_año_depto', "Departamento", [departamento], "Año", 2026, "Casos", [casos_2026])
+				)
+

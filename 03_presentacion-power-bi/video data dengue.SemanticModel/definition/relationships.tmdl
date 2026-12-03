@@ -1,0 +1,20 @@
+relationship 'public defunciones_x_depto_geo_Departamento_Departamento'
+	fromColumn: 'public defunciones_x_depto'.geo
+	toColumn: Departamento.Departamento
+
+relationship 'public forma_clinica_x_depto_departamento_Departamento_Departamento'
+	fromColumn: 'public forma_clinica_x_depto'.departamento
+	toColumn: Departamento.Departamento
+
+relationship 'public casos_x_año_depto_departamento_Departamento_Departamento'
+	fromColumn: 'public casos_x_año_depto'.departamento
+	toColumn: Departamento.Departamento
+
+relationship 'public muestra_trujillo_departamento_Departamento_Departamento'
+	fromColumn: 'public muestra_trujillo'.departamento
+	toColumn: Departamento.Departamento
+
+relationship 'Casos por año_Departamento_Departamento_Departamento'
+	fromColumn: 'Casos por año'.Departamento
+	toColumn: Departamento.Departamento
+

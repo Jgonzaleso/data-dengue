@@ -1,0 +1,75 @@
+table 'public curso_vida_sexo'
+	lineageTag: c0519e23-7cf8-4a33-995d-010508b1fbb2
+
+	column grupo
+		dataType: string
+		lineageTag: 0ab87954-a6b5-44f9-b7b2-861f29277f6c
+		summarizeBy: none
+		sourceColumn: grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column casos
+		dataType: int64
+		formatString: 0
+		lineageTag: 38027fdf-4584-4fbc-9e53-91703e7d0d23
+		summarizeBy: sum
+		sourceColumn: casos
+
+		annotation SummarizationSetBy = Automatic
+
+	column porcentaje
+		dataType: double
+		lineageTag: c5e46b7c-8dd5-4129-946d-e0c54a67c757
+		summarizeBy: sum
+		sourceColumn: porcentaje
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column incidencia_100mil_hab
+		dataType: double
+		lineageTag: 0ae0121b-b18d-45d0-a68f-a18ce2cfbdd7
+		summarizeBy: sum
+		sourceColumn: incidencia_100mil_hab
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column defunciones
+		dataType: int64
+		formatString: 0
+		lineageTag: 942e8cc9-baa3-44e9-9033-c7f68d3b6ba2
+		summarizeBy: sum
+		sourceColumn: defunciones
+
+		annotation SummarizationSetBy = Automatic
+
+	column letalidad
+		dataType: double
+		lineageTag: d473e71b-482a-4f8d-9867-adf0fcefd2cc
+		summarizeBy: sum
+		sourceColumn: letalidad
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	/// La tabla mezcla grupos de edad y sexo: filtrar por esto para no sumar todo junto.
+	column 'Tipo de grupo' = IF([grupo] IN {"Masculino", "Femenino"}, "Sexo", "Curso de vida")
+		dataType: string
+		lineageTag: f1574b5c-cd11-4b51-8866-37bd794b5b67
+
+	partition 'public curso_vida_sexo' = m
+		mode: import
+		source =
+				let
+				    Origen = PostgreSQL.Database("localhost", "dengue_2026"),
+				    public_curso_vida_sexo = Origen{[Schema="public",Item="curso_vida_sexo"]}[Data]
+				in
+				    public_curso_vida_sexo
+
+	annotation PBI_ResultType = Table
+

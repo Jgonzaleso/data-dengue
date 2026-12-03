@@ -1,0 +1,145 @@
+/// Tabla contenedora de medidas del reporte.
+table _Medidas
+	lineageTag: 794f22d7-f81d-4212-ad79-f313b43ed1ed
+
+	/// Defunciones confirmadas por dengue (suma de departamentos). Decisión del proyecto: usar confirmadas.
+	measure 'Muertes confirmadas 2026' = SUM('public defunciones_x_depto'[defunciones_dengue])
+		formatString: #,0
+		displayFolder: P1-P9 Gancho y cierre
+		lineageTag: 317a08a3-d937-4bbf-8903-387b2d2e0afa
+
+	/// Defunciones totales nacionales, incluye casos en investigación.
+	measure 'Muertes totales 2026' = CALCULATE(SUM('public indicadores_nacionales'[2026]), 'public indicadores_nacionales'[indicador] = "Defunciones totales")
+		formatString: #,0
+		displayFolder: P1-P9 Gancho y cierre
+		lineageTag: a99cebe7-957a-4da6-a8af-0ec2cf4805ec
+
+	/// Año récord de la serie 2021-2026.
+	measure 'Muertes totales 2023' = CALCULATE(SUM('public indicadores_nacionales'[2023]), 'public indicadores_nacionales'[indicador] = "Defunciones totales")
+		formatString: #,0
+		displayFolder: P1-P9 Gancho y cierre
+		lineageTag: a5cc0e6b-701c-4917-8fa3-6aac65987c95
+
+	measure 'Texto cierre' = "Muchas de estas muertes pudieron evitarse."
+		displayFolder: P1-P9 Gancho y cierre
+		lineageTag: f829d346-9563-42af-8199-f92e4084c1dc
+
+	/// Solo leve / con alarma / grave (excluye CONFIRMADO y PROBABLE).
+	measure 'Casos 2026 por forma' = CALCULATE(SUM('public forma_clinica_nacional'[casos_2026]), KEEPFILTERS(NOT ISBLANK('public forma_clinica_nacional'[Nivel de gravedad])))
+		formatString: #,0
+		displayFolder: P2 Llegan tarde
+		lineageTag: fbd3937a-7fb6-499f-a49a-ef9c5099714f
+
+	measure '% casos 2026 por forma' = DIVIDE([Casos 2026 por forma], CALCULATE([Casos 2026 por forma], REMOVEFILTERS('public forma_clinica_nacional'), NOT ISBLANK('public forma_clinica_nacional'[Nivel de gravedad])))
+		formatString: 0.0%
+		displayFolder: P2 Llegan tarde
+		lineageTag: 4c4a7e70-1a5d-433c-a1ab-aaa62fafa7fc
+
+	measure 'Casos 2026' = SUM('public defunciones_x_depto'[casos])
+		formatString: #,0
+		displayFolder: P3-P6 Departamentos
+		lineageTag: 320861b8-750d-48b8-973b-8b45c77c286d
+
+	/// Letalidad corregida: defunciones_dengue / casos.
+	measure 'Letalidad %' = DIVIDE([Muertes confirmadas 2026], [Casos 2026])
+		formatString: 0.00%
+		displayFolder: P3-P6 Departamentos
+		lineageTag: 3652e88b-03a2-4c73-8402-629362c1c104
+
+	measure 'Casos graves 2026' = SUM('public forma_clinica_x_depto'[casos_grave])
+		formatString: #,0
+		displayFolder: P3-P6 Departamentos
+		lineageTag: cbb18677-7bcd-4bb8-b71b-da35bf016b0b
+
+	measure 'Casos con alarma 2026' = SUM('public forma_clinica_x_depto'[casos_alarma])
+		formatString: #,0
+		displayFolder: P3-P6 Departamentos
+		lineageTag: 5cfb589c-25fc-4f96-9de9-2117640c6572
+
+	/// Muertes confirmadas / casos de dengue grave. Lambayeque 46% vs San Martín 28%.
+	measure '% graves que mueren' = DIVIDE([Muertes confirmadas 2026], [Casos graves 2026])
+		formatString: 0%
+		displayFolder: P3-P6 Departamentos
+		lineageTag: 2d973797-e88c-4f4e-b287-7b429dbda047
+
+	measure 'Casos muestra' = COUNTROWS('public muestra_trujillo')
+		formatString: #,0
+		displayFolder: P4-P5 Muestra Trujillo
+		lineageTag: f5390772-b21f-4230-a020-f41b38861cab
+
+	measure 'Casos con alarma o graves (muestra)' = CALCULATE([Casos muestra], 'public muestra_trujillo'[Forma clínica] IN {"Con signos de alarma", "Grave"})
+		formatString: #,0
+		displayFolder: P4-P5 Muestra Trujillo
+		lineageTag: e1eb719f-bf95-42aa-b1b9-50fdc59b16e8
+
+	measure 'Con signos de alarma (muestra)' = CALCULATE([Casos muestra], 'public muestra_trujillo'[Forma clínica] = "Con signos de alarma")
+		formatString: #,0
+		displayFolder: P4-P5 Muestra Trujillo
+		lineageTag: 7910791d-3816-4982-8c82-3b3db9d4ea59
+
+	measure '% con signos de alarma (muestra)' = DIVIDE([Con signos de alarma (muestra)], [Casos muestra])
+		formatString: 0.0%
+		displayFolder: P4-P5 Muestra Trujillo
+		lineageTag: d66121f3-b7dd-4509-bf0f-c16de036817d
+
+	measure 'Casos grupo' = SUM('public curso_vida_sexo'[casos])
+		formatString: #,0
+		displayFolder: P5 Quién muere más
+		lineageTag: accb37af-86f7-4394-859f-436f12b2e947
+
+	measure 'Muertes grupo' = SUM('public curso_vida_sexo'[defunciones])
+		formatString: #,0
+		displayFolder: P5 Quién muere más
+		lineageTag: 1a27af15-a5b7-47b6-ac4d-ce9c76481a0e
+
+	measure 'Letalidad grupo %' = DIVIDE([Muertes grupo], [Casos grupo])
+		formatString: 0.00%
+		displayFolder: P5 Quién muere más
+		lineageTag: e3d019ab-c176-4754-a090-d6e7bd8f6ab4
+
+	measure '% de casos del grupo' = DIVIDE([Casos grupo], CALCULATE([Casos grupo], ALLEXCEPT('public curso_vida_sexo', 'public curso_vida_sexo'[Tipo de grupo])))
+		formatString: 0.0%
+		displayFolder: P5 Quién muere más
+		lineageTag: f5a9da8f-ab63-4d1a-b171-6dca02172afb
+
+	measure '% de muertes del grupo' = DIVIDE([Muertes grupo], CALCULATE([Muertes grupo], ALLEXCEPT('public curso_vida_sexo', 'public curso_vida_sexo'[Tipo de grupo])))
+		formatString: 0.0%
+		displayFolder: P5 Quién muere más
+		lineageTag: 616c6ade-6121-4bd3-9a02-6e26b8236ef4
+
+	measure 'Casos (serie anual)' = SUM('Casos por año'[Casos])
+		formatString: #,0
+		displayFolder: P8 Descargo
+		lineageTag: 57321036-fbde-4b24-950b-bab03e9707b0
+
+	measure 'Casos Lima vs Lambayeque' = CALCULATE([Casos (serie anual)], KEEPFILTERS(Departamento[Departamento] IN {"LIMA", "LAMBAYEQUE"}))
+		formatString: #,0
+		displayFolder: P8 Descargo
+		lineageTag: 628c3291-f291-4dd3-8dc4-7186421e364e
+
+	/// Número de la tarjeta de las páginas 1 y 9. Cambiar a [Muertes totales 2026] si se prefiere 148.
+	measure 'Muertes gancho' = [Muertes confirmadas 2026]
+		formatString: #,0
+		displayFolder: P1-P9 Gancho y cierre
+		lineageTag: 8e27d4c8-6619-4710-adbc-519ef3c24f94
+
+	measure 'Muertes prioridad alta' = CALCULATE([Muertes confirmadas 2026], KEEPFILTERS(Departamento[Prioridad] = "Prioridad alta"))
+		formatString: #,0
+		displayFolder: P3-P6 Departamentos
+		lineageTag: dc76d838-faf6-4c5b-983d-82a7e14ee7e4
+
+	measure 'Muertes resto' = CALCULATE([Muertes confirmadas 2026], KEEPFILTERS(Departamento[Prioridad] = "Resto"))
+		formatString: #,0
+		displayFolder: P3-P6 Departamentos
+		lineageTag: 124ce149-ee76-41bb-816c-ec4be8fe5a4c
+
+	column _
+		isHidden
+		lineageTag: 332a54c1-55af-473f-9fde-0bdbaff33d19
+		isNameInferred
+		sourceColumn: [_]
+
+	partition _Medidas = calculated
+		mode: import
+		source = ROW("_", BLANK())
+
