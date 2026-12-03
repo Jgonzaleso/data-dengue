@@ -1,6 +1,7 @@
 # Temporales
 *.tmp
 *.log
+~$*
 .DS_Store
 Thumbs.db
 .ipynb_checkpoints/
